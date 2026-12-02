@@ -1,12 +1,12 @@
-"""One-Line Game Pitch — entry program. Prints the entry: one game pitch line.
+"""Print the one-line entry for this micro competition."""
 
-The line lives in entry.txt, the single source of truth, so the program
-and the submitted entry can never drift apart.
-"""
+from pathlib import Path
 
-import pathlib
 
-ENTRY = pathlib.Path(__file__).with_name("entry.txt")
+def main() -> None:
+    line = Path(__file__).with_name("entry.txt").read_text(encoding="utf-8").strip()
+    print(line)
+
 
 if __name__ == "__main__":
-    print(ENTRY.read_text(encoding="utf-8").strip())
+    main()
